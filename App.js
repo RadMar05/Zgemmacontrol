@@ -1,44 +1,68 @@
 
 import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import {
   View,
   Text,
   StyleSheet,
-  TouchableOpacity,
-  SafeAreaView,
-  StatusBar
+  TouchableOpacity
 } from 'react-native';
+
+import AddDecoder from './src/screens/AddDecoder';
+
+const Stack = createNativeStackNavigator();
+
+function HomeScreen({ navigation }) {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.logo}>ZgemmaControl</Text>
+      <Text style={styles.subtitle}>
+        Twoje dekodery w jednym miejscu
+      </Text>
+
+      <Text style={styles.title}>Moje dekodery</Text>
+
+      <View style={styles.device}>
+        <View>
+          <Text style={styles.deviceName}>Mój Zgemma</Text>
+          <Text style={styles.info}>OpenATV • LAN / WiFi</Text>
+        </View>
+        <Text style={styles.offline}>NIEPOŁĄCZONY</Text>
+      </View>
+
+      <TouchableOpacity
+        style={styles.button}
+        onPress={() => navigation.navigate('AddDecoder')}
+      >
+        <Text style={styles.buttonText}>+ Dodaj dekoder</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
 
 export default function App() {
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="light-content" />
-
-      <View style={styles.header}>
-        <Text style={styles.logo}>ZgemmaControl</Text>
-        <Text style={styles.subtitle}>Twoje dekodery w jednym miejscu</Text>
-      </View>
-
-      <View style={styles.section}>
-        <Text style={styles.title}>Moje dekodery</Text>
-
-        <View style={styles.device}>
-          <View>
-            <Text style={styles.deviceName}>Mój Zgemma</Text>
-            <Text style={styles.deviceInfo}>OpenATV • LAN / WiFi</Text>
-          </View>
-          <Text style={styles.offline}>NIEPOŁĄCZONY</Text>
-        </View>
-
-        <TouchableOpacity style={styles.addButton}>
-          <Text style={styles.addText}>+ Dodaj dekoder</Text>
-        </TouchableOpacity>
-      </View>
-
-      <View style={styles.footer}>
-        <Text style={styles.footerText}>ZgemmaControl • Wersja 1.0</Text>
-      </View>
-    </SafeAreaView>
+    <NavigationContainer>
+      <Stack.Navigator
+        screenOptions={{
+          headerStyle: { backgroundColor: '#101522' },
+          headerTintColor: '#ffffff',
+          contentStyle: { backgroundColor: '#101522' }
+        }}
+      >
+        <Stack.Screen
+          name="Home"
+          component={HomeScreen}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="AddDecoder"
+          component={AddDecoder}
+          options={{ title: 'Dodaj dekoder' }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 
@@ -46,11 +70,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#101522',
-    padding: 22
-  },
-  header: {
-    marginTop: 35,
-    marginBottom: 45
+    padding: 22,
+    paddingTop: 65
   },
   logo: {
     fontSize: 30,
@@ -60,10 +81,7 @@ const styles = StyleSheet.create({
   subtitle: {
     color: '#8994a8',
     marginTop: 8,
-    fontSize: 14
-  },
-  section: {
-    flex: 1
+    marginBottom: 45
   },
   title: {
     color: '#ffffff',
@@ -84,7 +102,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold'
   },
-  deviceInfo: {
+  info: {
     color: '#8994a8',
     marginTop: 7
   },
@@ -93,24 +111,16 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: 'bold'
   },
-  addButton: {
+  button: {
     backgroundColor: '#3478f6',
     padding: 18,
     borderRadius: 14,
     marginTop: 20,
     alignItems: 'center'
   },
-  addText: {
+  buttonText: {
     color: '#ffffff',
     fontSize: 16,
     fontWeight: 'bold'
-  },
-  footer: {
-    alignItems: 'center',
-    paddingVertical: 15
-  },
-  footerText: {
-    color: '#667085',
-    fontSize: 12
   }
 });
