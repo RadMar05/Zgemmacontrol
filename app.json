@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "ZgemmaControl",
+    "slug": "zgemmacontrol",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "pl.radmar05.zgemmacontrol"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-status-bar"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "6f58692e-9248-4567-8a10-c482ecacb0c2"
+      }
+    }
+  }
+}
