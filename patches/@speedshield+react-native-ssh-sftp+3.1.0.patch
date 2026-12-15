@@ -1,0 +1,14 @@
+diff --git a/node_modules/@speedshield/react-native-ssh-sftp/RNSSHClient.podspec b/node_modules/@speedshield/react-native-ssh-sftp/RNSSHClient.podspec
+index c24cde1..f6bb06d 100644
+--- a/node_modules/@speedshield/react-native-ssh-sftp/RNSSHClient.podspec
++++ b/node_modules/@speedshield/react-native-ssh-sftp/RNSSHClient.podspec
+@@ -33,5 +33,9 @@ Pod::Spec.new do |s|
+     'SWIFT_INCLUDE_PATHS' => '$(inherited) $(BUILT_PRODUCTS_DIR)/../XCFrameworkIntermediates/RNSSHClient/Headers'
+   }
+ 
++  s.user_target_xcconfig = {
++    'SWIFT_INCLUDE_PATHS' => '$(inherited) "${PODS_XCFRAMEWORKS_BUILD_DIR}/RNSSHClient/Headers"'
++  }
++
+   s.dependency 'ExpoModulesCore'
+ end

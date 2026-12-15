@@ -1,0 +1,12 @@
+node_modules/
+.expo/
+dist/
+web-build/
+*.log
+.DS_Store
+ios/Pods/
+ios/build/
+
+# Kopie zapasowe konfiguracji
+*.json.przed_*
+*.json.kopia
