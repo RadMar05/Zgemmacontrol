@@ -7,7 +7,8 @@
     "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "pl.radmar05.zgemmacontrol"
+      "bundleIdentifier": "pl.radmar05.zgemmacontrol",
+      "deploymentTarget": "18.0"
     },
     "plugins": [
       "expo-secure-store",
