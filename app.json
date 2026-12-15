@@ -8,7 +8,10 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "pl.radmar05.zgemmacontrol",
-      "deploymentTarget": "18.0"
+      "deploymentTarget": "18.0",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "plugins": [
       "expo-secure-store",
